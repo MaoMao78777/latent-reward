@@ -1,41 +1,25 @@
-# Reusable Latent Reward Interfaces for Diffusion Alignment — Project Page
+# Latent Reward Project Page
 
-A responsive, static GitHub Pages website for the paper **Reusable Latent Reward Interfaces for Diffusion Alignment**.
-
-## Publish with GitHub Pages
-
-1. Create a GitHub repository for the project page (for example, `latent-reward-interface`).
-2. Upload **all files and folders in this directory** to the repository root. Keep `index.html`, `styles.css`, `script.js`, `paper.pdf`, and `assets/` together.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then save.
-6. Wait for GitHub Pages to finish deploying. The published URL will appear in the Pages settings panel.
-
-The site uses relative asset paths, so it works both as a user site and as a project site (for example, `https://USERNAME.github.io/REPOSITORY/`). No build step, package manager, or Jekyll configuration is required.
+A concise academic project page for **Reusable Latent Reward Interfaces for Diffusion Alignment**. The page intentionally does not list a conference venue or acceptance status.
 
 ## Local preview
-
-Open `index.html` in a browser. For a more realistic local preview, run a static server from this directory:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then open <http://localhost:8000>.
 
-## Included files
+## Deploy to GitHub Pages
 
-- `index.html` — page content and structure
-- `styles.css` — responsive visual design
-- `script.js` — mobile navigation, scroll reveals, and BibTeX copy interaction
-- `paper.pdf` — compiled paper with appendix
-- `assets/` — figures extracted from the paper
-- `favicon.svg` — project favicon
+1. Upload all files in this folder to the root of your GitHub repository.
+2. In **Settings → Pages**, choose **Deploy from a branch**.
+3. Select **main** and **/(root)**.
+4. Save and wait for deployment.
 
-## Before publishing
 
-- Confirm the author list, affiliations, and paper metadata are final.
-- If you later release source code, add a Code button in the hero and link it to the public repository.
-- If the official paper URL or DOI becomes available, you can add it beside the Paper link in `index.html`.
+## Image layout (V3.3)
 
-All text and numerical results on the page are based on the supplied LaTeX source and figures. The project page intentionally does not invent an external code repository, DOI, or paper URL.
+- The separate `assets/top-teaser.webp` figure appears between the hero and Abstract.
+- Pipeline uses the paper's main overview figure.
+- Results contains two distinct result groups: Z-Image and FLUX. The separate SD3.5M teaser comparison is shown above Abstract and is not repeated in Results.
