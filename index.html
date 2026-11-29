@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111714">
+  <meta name="description" content="Reusable Latent Reward Interfaces for Diffusion Alignment. Latent Critic and Latent Bridge enable decoding-free, noise-aware preference evaluation across diffusion architectures and alignment pipelines.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reusable Latent Reward Interfaces for Diffusion Alignment">
+  <meta property="og:description" content="One frozen critic. Lightweight latent bridges. A reusable reward interface for diffusion alignment.">
+  <meta property="og:image" content="assets/overview.webp">
+  <title>Reusable Latent Reward Interfaces for Diffusion Alignment</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Latent Reward home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>LATENT<span class="brand-light">/27</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+        <a class="nav-paper" href="paper.pdf" target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> AAAI 2027 <span class="eyebrow-divider">/</span> DIFFUSION ALIGNMENT</div>
+          <h1 id="hero-title">Reusable <em>Latent Reward</em> Interfaces for Diffusion Alignment</h1>
+          <p class="hero-deck">A shared, decoding-free reward interface for diffusion and flow models — reusable across generators, noise levels, and alignment pipelines.</p>
+          <div class="hero-authors">
+            <span>Yuwei Zhang<sup>1*</sup></span>
+            <span>Chubin Chen<sup>2*</sup></span>
+            <span>Hao Chen<sup>2*</sup></span>
+            <span>Zongyan Zhang<sup>3†</sup></span>
+            <span>Yonggang Qi<sup>1†</sup></span>
+          </div>
+          <p class="hero-affiliations"><sup>1</sup> Beijing University of Posts and Telecommunications&nbsp;&nbsp; <sup>2</sup> Tsinghua University&nbsp;&nbsp; <sup>3</sup> Peking University</p>
+          <p class="author-note">* Equal contribution &nbsp;·&nbsp; † Corresponding authors</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="paper.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#method">Explore the method <span aria-hidden="true">↓</span></a>
+            <button class="button button-text" type="button" data-copy-bib>Copy BibTeX <span aria-hidden="true">⧉</span></button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Conceptual diagram: generator latent, latent bridge, latent critic, and preference reward">
+          <div class="visual-topline"><span>REUSABLE REWARD INTERFACE</span><span class="live-indicator">FLOW-NATIVE</span></div>
+          <svg class="visual-connectors" viewBox="0 0 560 440" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#91d9b8"/><stop offset="1" stop-color="#9cb7ff"/></linearGradient>
+              <filter id="softGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M112 196 C164 196 160 196 208 196 S280 196 320 196 S408 196 450 196" fill="none" stroke="url(#flowLine)" stroke-width="2" stroke-dasharray="5 7" filter="url(#softGlow)"/>
+            <path d="M320 196 C350 196 352 116 390 116" fill="none" stroke="#8abfa9" stroke-width="1.5" opacity=".5"/>
+            <circle cx="112" cy="196" r="4" fill="#b9edce"/><circle cx="208" cy="196" r="4" fill="#b9edce"/><circle cx="320" cy="196" r="4" fill="#a8c4ff"/><circle cx="450" cy="196" r="4" fill="#a8c4ff"/>
+          </svg>
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="visual-node node-generator">
+            <div class="node-kicker">01 / SOURCE</div>
+            <div class="generator-stack"><span>SD3.5M</span><span>FLUX</span><span>Z-Image</span><span>SDXL</span></div>
+            <div class="node-foot">Any generator</div>
+          </div>
+          <div class="visual-node node-latent">
+            <div class="latent-glyph"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="node-kicker">NOISY STATE</div>
+            <div class="latent-symbol">z<sub>σ</sub></div>
+            <div class="node-foot">Intermediate latent</div>
+          </div>
+          <div class="visual-node node-bridge">
+            <div class="node-kicker">02 / ADAPT</div>
+            <div class="node-icon bridge-icon"><i></i><i></i><i></i></div>
+            <strong>Latent Bridge</strong>
+            <small>Source → canonical</small>
+            <span class="node-status">LIGHTWEIGHT · TRAINABLE</span>
+          </div>
+          <div class="visual-node node-critic">
+            <div class="node-kicker">03 / EVALUATE</div>
+            <div class="node-icon critic-icon"><i></i><i></i><i></i></div>
+            <strong>Latent Critic</strong>
+            <small>Noise-aware scoring</small>
+            <span class="node-status node-status-blue">FROZEN · REUSABLE</span>
+          </div>
+          <div class="visual-output"><span class="output-pulse"></span><span class="output-label">PREFERENCE<br>REWARD</span><b>r<sub>ψ</sub></b></div>
+          <div class="visual-caption">One critic · multiple latent spaces · two alignment regimes</div>
+        </div>
+      </div>
+      <div class="hero-bottomline"><span>FROM PIXEL-SPACE SCORING</span><span class="bottomline-arrow">→</span><span>TO FLOW-NATIVE PREFERENCE EVALUATION</span><span class="bottomline-index">RESEARCH PROJECT&nbsp;&nbsp; / &nbsp;&nbsp;2027</span></div>
+    </section>
+
+    <section class="metric-band" aria-label="Key results">
+      <div class="metric-item"><strong>1.36<span>×</span></strong><span>Faster post-training</span><small>DiffusionNFT training</small></div>
+      <div class="metric-item"><strong>1.44<span>×</span></strong><span>Faster inference</span><small>vs. Aesthetic reward</small></div>
+      <div class="metric-item"><strong>1.77<span>×</span></strong><span>Faster inference</span><small>vs. HPSv3 reward</small></div>
+      <div class="metric-item"><strong>−7.5<span> GB</span></strong><span>GPU memory per device</span><small>Post-training alignment</small></div>
+    </section>
+
+    <section class="section section-intro" id="overview">
+      <div class="section-shell intro-layout">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span>01</span> THE MOTIVATION</p>
+          <h2>Reward feedback should live <em>inside</em> the generative process.</h2>
+        </div>
+        <div class="intro-copy reveal">
+          <p class="lead-copy">Most reward models judge a completed image. But alignment algorithms need to evaluate the noisy latent states that make up the generation trajectory.</p>
+          <p>Pixel-space rewards require denoising and VAE decoding before every evaluation. Existing latent reward models, meanwhile, are often tied to one generator’s latent space — making reward learning expensive to repeat as architectures evolve.</p>
+        </div>
+      </div>
+      <div class="section-shell problem-grid">
+        <article class="problem-card reveal"><span class="card-index">A / 01</span><div class="problem-icon icon-endpoint"><i></i><i></i><i></i></div><h3>Endpoint-only evaluation</h3><p>Decoded-image reward models cannot directly assess intermediate noisy states along a flow trajectory.</p></article>
+        <article class="problem-card reveal"><span class="card-index">A / 02</span><div class="problem-icon icon-decode"><i></i><i></i><i></i></div><h3>Repeated decoding cost</h3><p>Each reward query can require completing denoising and decoding through a VAE, adding latency and memory overhead.</p></article>
+        <article class="problem-card reveal"><span class="card-index">A / 03</span><div class="problem-icon icon-fragment"><i></i><i></i><i></i></div><h3>Generator-specific rewards</h3><p>Heterogeneous latent dimensions and statistics make a trained latent critic difficult to reuse across models.</p></article>
+      </div>
+      <div class="section-shell thesis-strip reveal">
+        <div class="thesis-mark">↗</div>
+        <div><span class="thesis-label">OUR CENTRAL IDEA</span><p>Train preference once in a canonical latent space — then adapt new generators with lightweight, annotation-free bridges.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-method" id="method">
+      <div class="section-shell">
+        <div class="section-heading section-heading-wide reveal">
+          <p class="eyebrow"><span>02</span> THE FRAMEWORK</p>
+          <h2>Two lightweight components.<br><em>One reusable interface.</em></h2>
+          <p class="section-subtitle">Latent Critic learns noise-aware preference scoring in a canonical space. Latent Bridge maps other generators into that space — without new preference annotations or critic retraining.</p>
+        </div>
+        <figure class="framework-figure reveal">
+          <div class="figure-top"><span>FIG. 01</span><span>REUSABLE CROSS-MODEL LATENT REWARD FRAMEWORK</span></div>
+          <img src="assets/overview.webp" alt="Framework overview showing noisy latents from any generator mapped through Latent Bridge into a canonical space, scored by Latent Critic; paired VAE latents train the bridge with reconstruction, FFT, and cycle losses." loading="lazy">
+          <figcaption><strong>Overview.</strong> Top: a source generator’s noisy latent is canonicalized and scored by a shared critic. Bottom: paired source and canonical VAE latents train the bridge using reconstruction, frequency-domain, and cycle-consistency objectives.</figcaption>
+        </figure>
+        <div class="component-grid">
+          <article class="component-card component-critic reveal">
+            <div class="component-head"><span class="component-number">01</span><span class="component-tag">FROZEN BACKBONE · LIGHTWEIGHT HEADS</span></div>
+            <div class="component-symbol symbol-critic"><span></span><span></span><span></span><span></span></div>
+            <h3>Latent Critic</h3>
+            <p class="component-lead">A noise-conditioned preference model that scores intermediate diffusion latents directly.</p>
+            <ul>
+              <li>Uses features from a frozen SD3.5M DiT backbone.</li>
+              <li>Fuses CLIP-L, CLIP-G, and T5-XXL text representations.</li>
+              <li>Predicts preference at arbitrary noise levels with a single forward pass.</li>
+            </ul>
+            <div class="component-foot"><span>CANONICAL REWARD MODEL</span><span>r<sub>ψ</sub>(z, c, σ)</span></div>
+          </article>
+          <article class="component-card component-bridge reveal">
+            <div class="component-head"><span class="component-number">02</span><span class="component-tag">PAIRED LATENTS · NO PREFERENCE LABELS</span></div>
+            <div class="component-symbol symbol-bridge"><span></span><span></span><span></span></div>
+            <h3>Latent Bridge</h3>
+            <p class="component-lead">A compact cross-VAE adapter that translates heterogeneous latent spaces into the critic’s canonical representation.</p>
+            <ul>
+              <li>Trains on paired encodings of the same images from two VAEs.</li>
+              <li>Combines reconstruction, FFT-spectrum, and cycle-consistency losses.</li>
+              <li>Adapts a new latent space without preference annotations or critic retraining.</li>
+            </ul>
+            <div class="component-foot"><span>PER-GENERATOR ADAPTER</span><span>T<sub>θ</sub>: z<sub>src</sub> → z<sub>can</sub></span></div>
+          </article>
+        </div>
+        <div class="reuse-equation reveal"><span class="equation-label">THE REUSE PRINCIPLE</span><div class="equation-flow"><b>1 frozen critic</b><span>+</span><b>1 lightweight bridge / VAE</b><span>→</span><b>many generators</b></div><p>Preference knowledge is amortized across architectures and alignment pipelines.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-alignment">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span>03</span> ONE INTERFACE, TWO REGIMES</p>
+          <h2>From parameter updates<br>to <em>trajectory steering.</em></h2>
+        </div>
+        <div class="regime-grid">
+          <article class="regime-card reveal">
+            <div class="regime-top"><span>01 / POST-TRAINING</span><span class="regime-symbol">↗</span></div>
+            <h3>Optimize the generator</h3>
+            <p>Latent Critic supplies reward feedback for parameter optimization, integrated with DiffusionNFT.</p>
+            <div class="regime-flow"><span>Generator</span><i>→</i><span>Latent Critic</span><i>→</i><span>Policy update</span></div>
+            <small>Dense latent-space reward · no repeated VAE decoding</small>
+          </article>
+          <article class="regime-card regime-card-alt reveal">
+            <div class="regime-top"><span>02 / INFERENCE-TIME</span><span class="regime-symbol">◎</span></div>
+            <h3>Steer the trajectory</h3>
+            <p>The same critic evaluates noisy states to guide Best-of-N selection and reward-based flow (RBF) optimization.</p>
+            <div class="regime-flow"><span>Sampling paths</span><i>→</i><span>Latent Critic</span><i>→</i><span>Refined path</span></div>
+            <small>Noise-aware scoring · flexible compute–quality trade-off</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-results" id="results">
+      <div class="section-shell">
+        <div class="section-heading section-heading-wide reveal">
+          <p class="eyebrow"><span>04</span> EXPERIMENTAL RESULTS</p>
+          <h2>Efficiency without giving up <em>alignment quality.</em></h2>
+          <p class="section-subtitle">Evaluated on SD3.5M, FLUX, Z-Image, and SDXL across post-training and inference-time alignment.</p>
+        </div>
+
+        <div class="results-layout">
+          <div class="efficiency-panel reveal">
+            <div class="panel-heading"><span>COMPUTATIONAL EFFICIENCY</span><span>LOWER IS BETTER</span></div>
+            <div class="efficiency-table-wrap">
+              <table class="efficiency-table">
+                <thead><tr><th>Setting</th><th>Pixel reward</th><th>Latent Critic</th><th>Gain</th></tr></thead>
+                <tbody>
+                  <tr class="table-group"><td colspan="4">POST-TRAINING · DIFFUSIONNFT</td></tr>
+                  <tr><td>Training time</td><td>13.6 h</td><td class="ours-cell">10.0 h</td><td class="gain-cell">1.36×</td></tr>
+                  <tr><td>VRAM / GPU</td><td>68 GB</td><td class="ours-cell">60.5 GB</td><td class="gain-cell">−7.5 GB</td></tr>
+                  <tr class="table-group"><td colspan="4">INFERENCE · BEST-OF-N</td></tr>
+                  <tr><td>Aesthetic latency</td><td>12.5 s/img</td><td class="ours-cell">8.7 s/img</td><td class="gain-cell">1.44×</td></tr>
+                  <tr><td>HPSv3 latency</td><td>15.4 s/img</td><td class="ours-cell">8.7 s/img</td><td class="gain-cell">1.77×</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">Measured under the matched settings reported in the paper. Latency is reported per image.</p>
+          </div>
+          <div class="results-note reveal">
+            <div class="note-orbit"><span>×</span><i></i><i></i><i></i></div>
+            <p class="eyebrow">WHY IT MATTERS</p>
+            <h3>Less compute spent evaluating. More compute available for alignment.</h3>
+            <p>By scoring latent states directly, the reward interface removes repeated decode work from the optimization loop and can be reused beyond its original generator.</p>
+          </div>
+        </div>
+
+        <div class="noise-section reveal">
+          <div class="noise-heading"><div><p class="eyebrow">ROBUSTNESS ACROSS NOISE</p><h3>Preference signals remain useful <em>before denoising is complete.</em></h3></div><p>HPSv3 test accuracy (%) across noise levels σ. Higher is better.</p></div>
+          <div class="noise-table-wrap">
+            <table class="noise-table">
+              <thead><tr><th>Reward model</th><th>0.0</th><th>0.2</th><th>0.4</th><th>0.6</th><th>0.8</th></tr></thead>
+              <tbody>
+                <tr><td>HPSv3</td><td>73.39</td><td>70.24</td><td>58.98</td><td>51.19</td><td>51.44</td></tr>
+                <tr><td>DiNa-LRM</td><td>70.36</td><td>70.51</td><td>69.85</td><td>69.02</td><td>66.78</td></tr>
+                <tr class="noise-ours"><td>Latent Critic <span>OURS</span></td><td>71.82</td><td>72.00</td><td>71.49</td><td>71.28</td><td>66.83</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="noise-takeaway"><span class="takeaway-line"></span><p><strong>71.28%</strong> at σ = 0.6 and <strong>66.83%</strong> at σ = 0.8 — while image-level HPSv3 falls to 51.44% at σ = 0.8.</p></div>
+        </div>
+
+        <div class="figure-grid">
+          <figure class="result-figure result-figure-wide reveal">
+            <div class="figure-top"><span>FIG. 02</span><span>QUALITATIVE TEST-TIME ALIGNMENT</span></div>
+            <img src="assets/qualitative.webp" alt="Qualitative comparison of baseline SD3.5M, Aesthetic-guided and HPSv3-guided test-time scaling, Latent Critic test-time scaling, and combined RL plus test-time alignment across peanut butter, frog artwork, and science-fiction city prompts." loading="lazy">
+            <figcaption>Latent Critic-guided test-time alignment improves prompt adherence and visual coherence; combining post-training and test-time alignment further improves the examples shown.</figcaption>
+          </figure>
+          <figure class="result-figure reveal">
+            <div class="figure-top"><span>FIG. 03</span><span>REWARD DYNAMICS</span></div>
+            <img src="assets/reward-analysis.webp" alt="Paper figure showing ImageReward across NFE budgets and ImageReward and PickScore trajectories during post-training alignment." loading="lazy">
+            <figcaption>Out-of-domain reward dynamics across inference compute and post-training steps.</figcaption>
+          </figure>
+        </div>
+
+        <div class="transfer-block reveal">
+          <div class="transfer-copy"><p class="eyebrow">CROSS-MODEL REUSE</p><h3>One frozen critic.<br><em>Four generator families.</em></h3><p>SD3.5M provides the canonical latent space. Latent Bridge adapts FLUX, Z-Image, and SDXL into that shared representation, allowing the same critic to transfer without additional preference supervision.</p><div class="model-pills"><span>SD3.5M <small>CANONICAL</small></span><span>FLUX</span><span>Z-IMAGE</span><span>SDXL</span></div></div>
+          <figure class="transfer-figure"><img src="assets/cross-model.webp" alt="Cross-model alignment results for Z-Image and FLUX, comparing generated examples with and without alignment and reporting normalized reward metrics." loading="lazy"><figcaption>Cross-model alignment examples and metric profiles for Z-Image and FLUX.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-takeaway">
+      <div class="section-shell takeaway-shell reveal">
+        <p class="eyebrow"><span>05</span> TAKEAWAY</p>
+        <h2>Make latent reward modeling <em>reusable infrastructure</em> for diffusion alignment.</h2>
+        <p>Latent Critic brings preference evaluation into the flow trajectory. Latent Bridge carries that capability across heterogeneous latent spaces — enabling one reward interface to support both parameter learning and inference-time optimization.</p>
+        <a class="button button-dark" href="paper.pdf" target="_blank" rel="noopener">Read the full paper <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section section-citation" id="citation">
+      <div class="section-shell citation-layout">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span>06</span> CITATION</p>
+          <h2>Reference this <em>work.</em></h2>
+          <p class="section-subtitle">If you find this work useful, please cite:</p>
+        </div>
+        <div class="bib-card reveal">
+          <div class="bib-card-top"><span>BIBTEX</span><button type="button" data-copy-bib>Copy citation <span aria-hidden="true">⧉</span></button></div>
+          <pre><code id="bibtex">@inproceedings{zhang2027reusable,
+  title     = {Reusable Latent Reward Interfaces for Diffusion Alignment},
+  author    = {Zhang, Yuwei and Chen, Chubin and Chen, Hao
+               and Zhang, Zongyan and Qi, Yonggang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+          <div class="bib-foot">AAAI 2027</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell"><a class="brand brand-footer" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>LATENT<span class="brand-light">/27</span></span></a><p>Reusable Latent Reward Interfaces for Diffusion Alignment</p><a href="#top" class="back-top">BACK TO TOP ↑</a></div>
+    <div class="footer-meta"><span>AAAI 2027 · RESEARCH PROJECT</span><span>BUILT FOR THE OPEN WEB</span></div>
+  </footer>
+  <div class="copy-toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
