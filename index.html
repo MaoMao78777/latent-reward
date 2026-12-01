@@ -4,38 +4,41 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reusable Latent Reward Interfaces for Diffusion Alignment</title>
-  <meta name="description" content="Project page for Reusable Latent Reward Interfaces for Diffusion Alignment." />
+  <meta name="description" content="Reusable Latent Reward Interfaces for Diffusion Alignment — accepted at AAAI 2027." />
   <meta property="og:title" content="Reusable Latent Reward Interfaces for Diffusion Alignment" />
-  <meta property="og:description" content="A reusable latent reward interface with a frozen latent critic and cross-VAE latent bridge for diffusion alignment." />
+  <meta property="og:description" content="A reusable latent reward interface with a frozen latent critic and cross-VAE latent bridge for diffusion alignment. Accepted at AAAI 2027." />
   <meta property="og:image" content="assets/zimage-gallery.webp" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261202" />
 </head>
 <body>
   <header class="hero">
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-inner">
+      <div class="hero-badge" aria-label="Accepted at AAAI 2027"><span class="hero-badge-dot" aria-hidden="true"></span><span>Accepted at AAAI 2027</span></div>
       <h1>Reusable Latent Reward Interfaces for Diffusion Alignment</h1>
       <p class="authors">
-        Yuwei Zhang<sup>1</sup>, Chubin Chen<sup>2</sup>, Hao Chen<sup>1</sup>, Zongyan Zhang<sup>3</sup>, Yonggang Qi<sup>1</sup>
+        Yuwei Zhang<sup>1*</sup>, Chubin Chen<sup>2*</sup>, Hao Chen<sup>2*</sup>,
+        Zongyan Zhang<sup>3†</sup>, and Yonggang Qi<sup>1†</sup>
       </p>
       <p class="affiliations">
-        <span><sup>1</sup> Beijing University of Posts and Telecommunications</span>
-        <span><sup>2</sup> Tsinghua University</span>
-        <span><sup>3</sup> Peking University</span>
+        <span><sup>1</sup> Beijing University of Posts and Telecommunications, Beijing, China</span>
+        <span><sup>2</sup> Tsinghua University, Beijing, China</span>
+        <span><sup>3</sup> Peking University, Beijing, China</span>
       </p>
+      <p class="author-notes">* Equal contribution. † Corresponding authors.</p>
       <p class="hero-summary">
         A reusable latent reward interface that evaluates noisy latents directly, bridges heterogeneous VAEs,
         and supports both post-training and test-time alignment without repeated image decoding.
       </p>
       <div class="hero-actions">
-        <a href="paper.pdf" class="button primary">📄 Paper</a>
-        <a href="supplementary.pdf" class="button">📎 Supplementary</a>
+        <a href="full-paper.pdf" class="button primary">📄 Paper</a>
+        <a href="https://github.com/MaoMao78777/reusable-latent-reward-interface" class="button" target="_blank" rel="noopener noreferrer">💻 Code</a>
         <a href="#pipeline" class="button">🧩 Pipeline</a>
         <a href="#results" class="button">🖼️ Results</a>
       </div>
@@ -46,7 +49,7 @@
     <section class="teaser-wrap">
       <div class="container">
         <figure class="figure-card teaser-card">
-          <img src="assets/top-teaser.webp" alt="SD3.5M qualitative comparison across the baseline, aesthetic TTS, HPSv3 TTS, our latent critic TTS, and combined RL plus TTS." />
+          <img src="assets/top-teaser.webp" alt="SD3.5M qualitative comparison across the baseline, aesthetic TTS, HPSv3 TTS, our reward-guided TTS, and combined RL plus TTS." />
         </figure>
       </div>
     </section>
@@ -86,37 +89,56 @@
       <div class="container wide">
         <h2>Results</h2>
         <p class="section-intro center">
-          We show three representative result groups covering test-time alignment, post-training alignment, and
-          cross-generator transfer.
+          We show post-training alignment on SD3.5M and RBF-based test-time alignment on Z-Image and FLUX.
         </p>
 
         <div class="result-block">
           <div class="result-text">
             <span class="eyebrow">Group 1</span>
-            <h3>Z-Image · One Critic, Multiple Generators</h3>
+            <h3>SD3.5M · Post-training Alignment</h3>
             <p>
-              The same critic transfers through the latent bridge to another generator family, demonstrating that the
-              learned reward interface is reusable rather than tied to one specific VAE or backbone.
+              Using DiffusionNFT on DrawBench prompts, we compare post-training alignment with the native SD3.5M
+              reward, HPSv3, and our Latent Critic. Our reward encourages sharper, more cinematic outputs while better
+              preserving prompt semantics, including text and spatial relations.
             </p>
           </div>
           <figure class="figure-card">
-            <img src="assets/zimage-gallery.webp" alt="Cross-setting qualitative gallery for Z-Image." />
-          </figure>
-        </div>
-        <div class="result-block">
-          <div class="result-text">
-            <span class="eyebrow">Group 2</span>
-            <h3>FLUX · Post-training Alignment</h3>
-            <p>
-              On FLUX, our latent reward improves preference alignment without decoding-heavy reward evaluation.
-              The outputs better balance realism, composition, and stylistic control across diverse prompts.
-            </p>
-          </div>
-          <figure class="figure-card">
-            <img src="assets/flux-gallery.webp" alt="FLUX post-training alignment qualitative results." />
+            <img src="assets/post-training-drawbench.webp" alt="Appendix Figure 9: SD3.5M post-training alignment on DrawBench using the native SD3.5M reward, HPSv3, and Latent Critic." />
+            <figcaption class="figure-caption">Appendix Fig. 9 · Qualitative post-training alignment results with DiffusionNFT on DrawBench.</figcaption>
           </figure>
         </div>
 
+        <div class="result-block">
+          <div class="result-text">
+            <span class="eyebrow">Group 2</span>
+            <h3>Z-Image · Test-time Alignment</h3>
+            <p>
+              Under RBF-based test-time alignment, the Latent Critic is transferred to Z-Image through the Latent Bridge.
+              At fixed compute, its guidance improves global visual style and semantic grounding compared with
+              Aesthetic and HPSv3 reward guidance.
+            </p>
+          </div>
+          <figure class="figure-card">
+            <img src="assets/zimage-gallery.webp" alt="Z-Image test-time alignment comparison using Aesthetic, HPSv3, and Latent Critic rewards." />
+            <figcaption class="figure-caption">Appendix Fig. 10 · RBF-based test-time alignment results on Z-Image.</figcaption>
+          </figure>
+        </div>
+
+        <div class="result-block">
+          <div class="result-text">
+            <span class="eyebrow">Group 3</span>
+            <h3>FLUX · Test-time Alignment</h3>
+            <p>
+              We also transfer the same frozen critic to FLUX through the Latent Bridge and use it for RBF-based
+              test-time guidance. The results show stronger visual style and semantic grounding than pixel-space
+              reward guidance under the same compute budget.
+            </p>
+          </div>
+          <figure class="figure-card">
+            <img src="assets/flux-gallery.webp" alt="FLUX test-time alignment comparison using Aesthetic, HPSv3, and Latent Critic rewards." />
+            <figcaption class="figure-caption">Appendix Fig. 10 · RBF-based test-time alignment results on FLUX.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -145,9 +167,12 @@
         <h2>BibTeX</h2>
         <div class="bibtex-box">
           <button id="copyBib" class="copy-btn">Copy</button>
-<pre><code id="bibtexCode">@misc{zhang_reusable_latent_reward,
-  title  = {Reusable Latent Reward Interfaces for Diffusion Alignment},
-  author = {Yuwei Zhang and Chubin Chen and Hao Chen and Zongyan Zhang and Yonggang Qi}
+<pre><code id="bibtexCode">@inproceedings{zhang2027reusable,
+  title     = {{Reusable Latent Reward Interfaces for Diffusion Alignment}},
+  author    = {Zhang, Yuwei and Chen, Chubin and Chen, Hao and Zhang, Zongyan and Qi, Yonggang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  note      = {Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27); to appear}
 }</code></pre>
         </div>
       </div>
@@ -160,6 +185,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261202"></script>
 </body>
 </html>
